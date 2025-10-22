@@ -1,6 +1,6 @@
 package com.example.demo.appuser;
 
-import jakarta.persistence.*;
+
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,10 +9,10 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+
+import javax.persistence.*;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.List;
-
 
 @Getter
 @Setter
@@ -42,19 +42,22 @@ public class AppUser implements UserDetails {
     private Boolean locked = false;
     private Boolean enabled = false;
 
-
-    public AppUser(String firstName, String lastname, String email, String password, AppUserRole appUserRole) {
+    public AppUser(String firstName,
+                   String lastName,
+                   String email,
+                   String password,
+                   AppUserRole appUserRole) {
         this.firstName = firstName;
-        this.lastName = lastname;
+        this.lastName = lastName;
         this.email = email;
         this.password = password;
         this.appUserRole = appUserRole;
-
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        SimpleGrantedAuthority authority = new SimpleGrantedAuthority(appUserRole.name());
+        SimpleGrantedAuthority authority =
+                new SimpleGrantedAuthority(appUserRole.name());
         return Collections.singletonList(authority);
     }
 
@@ -63,18 +66,19 @@ public class AppUser implements UserDetails {
         return password;
     }
 
+
     @Override
     public String getUsername() {
         return email;
     }
 
-
-    public String getFirstName() {
-        return firstName;
+    public boolean setPassword(String password) {
+        this.password = password;
+        return true;
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getEmail() {
+        return email;
     }
 
     @Override

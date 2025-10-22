@@ -21,12 +21,14 @@ public class RegistrationService {
     private final ConfirmationTokenService confirmationTokenService;
     private final EmailSender emailSender;
 
-
     public String register(RegistrationRequest request) {
-        boolean isValidEmail = emailValidator.test(request.getEmail());
+        boolean isValidEmail = emailValidator.
+                test(request.getEmail());
+
         if (!isValidEmail) {
-            throw new IllegalArgumentException("Invalid email address");
+            throw new IllegalStateException("email not valid");
         }
+
         String token = appUserService.signUpUser(
                 new AppUser(
                         request.getFirstName(),
@@ -34,6 +36,7 @@ public class RegistrationService {
                         request.getEmail(),
                         request.getPassword(),
                         AppUserRole.USER
+
                 )
         );
 
@@ -43,7 +46,6 @@ public class RegistrationService {
                 buildEmail(request.getFirstName(), link));
 
         return token;
-
     }
 
     @Transactional
